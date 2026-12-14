@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GedankenTresor – Ideen & Erinnerungen</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>GedankenTresor</h1>
+      <p class="subtitle">Deine Ideen &amp; Erinnerungen – lokal auf deinem Gerät gespeichert</p>
+    </header>
+
+    <section class="card input-section">
+      <h2>Neuer Eintrag</h2>
+      <div class="form-row">
+        <select id="entryType" aria-label="Kategorie">
+          <option value="Idee">💡 Idee</option>
+          <option value="Erinnerung">🧠 Erinnerung</option>
+        </select>
+        <input type="text" id="entryTitle" placeholder="Kurzer Titel (optional)..." />
+      </div>
+      <textarea id="entryText" rows="4" placeholder="Schreibe deine Idee oder Erinnerung hier auf..."></textarea>
+
+      <div id="duplicateAlert" class="alert hidden">
+        <div class="alert-header">
+          <strong>⚠️ Ähnlicher Eintrag bereits vorhanden!</strong>
+        </div>
+        <p id="duplicateMessage"></p>
+        <div id="duplicatePreview" class="duplicate-preview"></div>
+        <div class="alert-actions">
+          <button id="btnMerge" class="btn-secondary">An bestehenden anhängen</button>
+          <button id="btnForceSave" class="btn-warning">Trotzdem neu speichern</button>
+          <button id="btnCancelDup" class="btn-ghost">Abbrechen</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnSave" class="btn-primary">Speichern</button>
+      </div>
+    </section>
+
+    <section class="card summary-section">
+      <div class="section-header">
+        <h2>Automatische Übersicht &amp; Zusammenfassung</h2>
+        <div class="backup-buttons">
+          <button id="btnExport" class="btn-small">Backup exportieren</button>
+          <label class="btn-small file-label">
+            Backup importieren
+            <input type="file" id="importFile" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+      <div id="overallSummary" class="summary-box">
+        Noch keine Einträge vorhanden.
+      </div>
+    </section>
+
+    <section class="card list-section">
+      <div class="section-header">
+        <h2>Gespeicherte Einträge (<span id="entryCount">0</span>)</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Suchen..." />
+          <select id="filterType" aria-label="Filter">
+            <option value="Alle">Alle</option>
+            <option value="Idee">Nur Ideen</option>
+            <option value="Erinnerung">Nur Erinnerungen</option>
+          </select>
+        </div>
+      </div>
+      <div id="entriesList" class="entries-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
