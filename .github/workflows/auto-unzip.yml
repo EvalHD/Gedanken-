@@ -21,7 +21,7 @@ jobs:
           shopt -s nullglob
           for zipfile in *.zip; do
             echo "Entpacke $zipfile ..."
-            unzip -o "$zipfile" -d .
+            unzip -o "$zipfile" -x ".github/*" -d .
             rm "$zipfile"
           done
 
