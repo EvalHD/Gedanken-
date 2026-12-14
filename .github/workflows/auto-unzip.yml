@@ -1,6 +1,7 @@
 name: ZIP automatisch entpacken
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '**.zip'
